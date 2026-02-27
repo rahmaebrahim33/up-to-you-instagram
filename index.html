@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Up to You — Instagram Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Lexend:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070601;
+    --card: #100e04;
+    --card2: #161200;
+    --border: rgba(212,170,40,0.12);
+    --border2: rgba(212,170,40,0.28);
+    --gold: #d4aa28;
+    --gold-light: #f0cc55;
+    --gold-bright: #fde87a;
+    --gold-dim: #a07a10;
+    --amber: #f59e0b;
+    --orange: #fb923c;
+    --text: #f5eed8;
+    --muted: #4a3e10;
+    --muted2: #7a6820;
+    --green: #34d399;
+    --rose: #fb7185;
+    --purple: #c084fc;
+    --ig-grad: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(212,170,40,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,170,40,0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none; z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed; bottom: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(212,170,40,0.06) 0%, transparent 65%);
+    pointer-events: none; z-index: 0;
+  }
+
+  .container {
+    position: relative; z-index: 1;
+    max-width: 1320px; margin: 0 auto; padding: 48px 32px;
+  }
+
+  /* HEADER */
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 52px; flex-wrap: wrap; gap: 20px;
+    padding-bottom: 28px; border-bottom: 1px solid var(--border);
+  }
+
+  .brand { display: flex; align-items: center; gap: 18px; }
+
+  .brand-icon {
+    width: 56px; height: 56px;
+    background: var(--ig-grad);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; flex-shrink: 0;
+    box-shadow: 0 0 32px rgba(220,39,67,0.3);
+  }
+
+  .brand-text-wrap {}
+  .brand-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 3px;
+    color: var(--gold-light); text-transform: uppercase; margin-bottom: 4px;
+  }
+
+  h1 {
+    font-family: 'Lexend', sans-serif;
+    font-size: clamp(18px, 3vw, 28px); font-weight: 800;
+    color: var(--text); line-height: 1.1;
+  }
+  h1 span { color: var(--gold-light); }
+
+  .ig-handle {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--muted2); margin-top: 4px;
+  }
+  .ig-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--ig-grad); flex-shrink: 0;
+  }
+
+  .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+
+  .date-badge {
+    background: var(--card); border: 1px solid var(--border2);
+    border-radius: 40px; padding: 8px 18px;
+    font-size: 12px; color: var(--muted2);
+  }
+  .date-badge strong { color: var(--gold-light); font-weight: 600; }
+
+  .platform-badge {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(220,39,67,0.1); border: 1px solid rgba(220,39,67,0.25);
+    border-radius: 40px; padding: 5px 14px;
+    font-size: 11px; font-weight: 600; color: #fb7185;
+  }
+
+  /* KPI GRID */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 14px; margin-bottom: 40px;
+  }
+
+  .kpi-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 24px 20px;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .kpi-card:hover {
+    transform: translateY(-4px); border-color: var(--border2);
+    box-shadow: 0 8px 32px rgba(212,170,40,0.12);
+  }
+
+  .kpi-card::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px; border-radius: 0 0 18px 18px;
+  }
+
+  .kpi-card.c1::after { background: linear-gradient(90deg, #a07a10, #f0cc55); }
+  .kpi-card.c2::after { background: var(--amber); }
+  .kpi-card.c3::after { background: var(--rose); }
+  .kpi-card.c4::after { background: var(--green); }
+  .kpi-card.c5::after { background: var(--purple); }
+  .kpi-card.c6::after { background: var(--orange); }
+
+  .kpi-icon { font-size: 22px; margin-bottom: 14px; display: block; }
+  .kpi-label {
+    font-size: 11px; color: var(--muted2); font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px;
+  }
+  .kpi-value {
+    font-family: 'Lexend', sans-serif;
+    font-size: 34px; font-weight: 800; line-height: 1; margin-bottom: 6px;
+  }
+
+  .kpi-card.c1 .kpi-value { color: var(--gold-light); }
+  .kpi-card.c2 .kpi-value { color: var(--amber); }
+  .kpi-card.c3 .kpi-value { color: var(--rose); }
+  .kpi-card.c4 .kpi-value { color: var(--green); }
+  .kpi-card.c5 .kpi-value { color: var(--purple); }
+  .kpi-card.c6 .kpi-value { color: var(--orange); }
+
+  .kpi-sub { font-size: 11px; color: var(--muted); }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'Lexend', sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 18px; margin-top: 44px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* POSTS */
+  .posts-grid { display: grid; gap: 12px; }
+
+  .post-row {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px 22px;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 20px; align-items: center;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .post-row:hover {
+    border-color: var(--border2);
+    box-shadow: 0 4px 20px rgba(212,170,40,0.08);
+  }
+
+  .post-row.top-post {
+    border-color: rgba(212,170,40,0.4);
+    background: linear-gradient(135deg, #181200, #120e00);
+  }
+
+  .post-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(212,170,40,0.12); border: 1px solid rgba(212,170,40,0.3);
+    border-radius: 20px; padding: 2px 10px;
+    font-size: 10px; font-weight: 600; color: var(--gold-light); margin-bottom: 6px;
+  }
+
+  .post-type-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    border-radius: 20px; padding: 2px 8px;
+    font-size: 10px; font-weight: 600; margin-right: 6px;
+  }
+  .post-type-badge.reel {
+    background: rgba(220,39,67,0.12); border: 1px solid rgba(220,39,67,0.25);
+    color: #fb7185;
+  }
+  .post-type-badge.photo {
+    background: rgba(212,170,40,0.1); border: 1px solid rgba(212,170,40,0.2);
+    color: var(--gold);
+  }
+
+  .post-title {
+    font-size: 13px; font-weight: 600; color: var(--text);
+    margin-bottom: 5px;
+    display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+    line-height: 1.5;
+  }
+
+  .post-meta {
+    font-size: 11px; color: var(--muted2);
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+
+  .post-stats { display: flex; gap: 18px; flex-shrink: 0; }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Lexend', sans-serif; font-size: 18px; font-weight: 700; display: block;
+  }
+  .stat-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .s-views .stat-num { color: var(--gold-light); }
+  .s-reach .stat-num { color: var(--amber); }
+  .s-likes .stat-num { color: var(--rose); }
+  .s-saves .stat-num { color: var(--green); }
+
+  /* BAR CHART */
+  .bar-chart { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+  .bar-row {
+    display: grid; grid-template-columns: 200px 1fr 75px;
+    align-items: center; gap: 14px;
+  }
+  .bar-name { font-size: 12px; color: var(--text); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar-track { background: rgba(255,255,255,0.04); border-radius: 6px; height: 10px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 6px; }
+  .bar-val { font-family: 'Lexend', sans-serif; font-size: 13px; font-weight: 700; color: var(--text); text-align: left; }
+
+  /* 2-COL */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .inner-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 22px;
+  }
+  .inner-title {
+    font-size: 11px; font-weight: 600; color: var(--muted2);
+    text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px;
+  }
+
+  .type-list { display: flex; flex-direction: column; gap: 12px; }
+  .type-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .type-dot-wrap { display: flex; align-items: center; gap: 8px; }
+  .type-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .type-name { font-size: 13px; font-weight: 500; }
+  .type-count { font-size: 11px; color: var(--muted); }
+  .type-pct { font-family: 'Lexend', sans-serif; font-size: 20px; font-weight: 700; }
+
+  .best-stat {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 12px;
+  }
+  .best-stat:last-child { border-bottom: none; }
+  .best-stat-label { color: var(--muted2); }
+  .best-stat-val { font-family: 'Lexend', sans-serif; font-weight: 700; color: var(--gold-light); font-size: 15px; }
+
+  /* COMPARE SECTION */
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .compare-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 22px; text-align: center;
+  }
+
+  .compare-platform {
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 16px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+
+  .compare-stats { display: flex; flex-direction: column; gap: 10px; }
+
+  .cmp-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 12px;
+  }
+  .cmp-row:last-child { border-bottom: none; }
+  .cmp-label { color: var(--muted2); }
+  .cmp-val { font-family: 'Lexend', sans-serif; font-weight: 700; font-size: 16px; }
+
+  /* VERDICT */
+  .verdict-section {
+    margin-top: 48px;
+    background: linear-gradient(135deg, #0d0b00 0%, #120e02 100%);
+    border: 1px solid rgba(212,170,40,0.28);
+    border-radius: 24px; padding: 40px 44px;
+    position: relative; overflow: hidden;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .verdict-section::before {
+    content: ''; position: absolute; top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(212,170,40,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .verdict-header {
+    font-size: 11px; font-weight: 600; letter-spacing: 3px;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 14px;
+  }
+
+  .score-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(212,170,40,0.1); border: 1px solid rgba(212,170,40,0.3);
+    border-radius: 40px; padding: 8px 20px;
+    font-family: 'Lexend', sans-serif; font-size: 14px; font-weight: 700;
+    color: var(--gold-light); margin-bottom: 18px;
+  }
+
+  .score-dot {
+    width: 8px; height: 8px; background: var(--gold); border-radius: 50%;
+    animation: pulse 2s infinite; box-shadow: 0 0 6px var(--gold);
+  }
+
+  .verdict-title {
+    font-family: 'Lexend', sans-serif;
+    font-size: clamp(18px, 2.6vw, 26px); font-weight: 800;
+    margin-bottom: 20px; line-height: 1.3; color: var(--text);
+  }
+  .verdict-title .hl { color: var(--gold-light); }
+  .verdict-title .hl2 { color: var(--rose); }
+
+  .divider { width: 40px; height: 3px; background: var(--gold-dim); border-radius: 2px; margin: 20px 0; }
+
+  .verdict-points {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px; margin-top: 20px;
+  }
+
+  .vp {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px;
+  }
+  .vp-icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+  .vp-text { font-size: 13px; line-height: 1.7; color: rgba(245,238,216,0.8); }
+  .vp-text strong { color: var(--text); font-weight: 600; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  .kpi-card:nth-child(1) { animation-delay: 0.05s; }
+  .kpi-card:nth-child(2) { animation-delay: 0.1s; }
+  .kpi-card:nth-child(3) { animation-delay: 0.15s; }
+  .kpi-card:nth-child(4) { animation-delay: 0.2s; }
+  .kpi-card:nth-child(5) { animation-delay: 0.25s; }
+  .kpi-card:nth-child(6) { animation-delay: 0.3s; }
+
+  .post-row:nth-child(1) { animation-delay: 0.08s; }
+  .post-row:nth-child(2) { animation-delay: 0.13s; }
+  .post-row:nth-child(3) { animation-delay: 0.18s; }
+  .post-row:nth-child(4) { animation-delay: 0.23s; }
+  .post-row:nth-child(5) { animation-delay: 0.28s; }
+  .post-row:nth-child(6) { animation-delay: 0.33s; }
+  .post-row:nth-child(7) { animation-delay: 0.38s; }
+  .post-row:nth-child(8) { animation-delay: 0.43s; }
+
+  @media (max-width: 768px) {
+    .container { padding: 24px 16px; }
+    .two-col, .compare-grid { grid-template-columns: 1fr; }
+    .bar-row { grid-template-columns: 110px 1fr 52px; }
+    .bar-name { font-size: 11px; }
+    .verdict-section { padding: 24px 20px; }
+    header { flex-direction: column; align-items: flex-start; }
+    .header-right { align-items: flex-start; }
+    h1 { font-size: 20px; }
+  }
+
+  @media (max-width: 600px) {
+    .post-row { grid-template-columns: 1fr; }
+    .post-stats {
+      gap: 0; justify-content: space-between;
+      width: 100%; border-top: 1px solid var(--border); padding-top: 14px;
+    }
+    .stat-item { flex: 1; text-align: center; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .kpi-value { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <div class="brand-icon">📸</div>
+      <div class="brand-text-wrap">
+        <div class="brand-label">Instagram Performance Dashboard</div>
+        <h1>Up to <span>You</span></h1>
+        <div class="ig-handle">
+          <div class="ig-dot"></div>
+          @uptoyouuae
+        </div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="date-badge">📅 الفترة: <strong>فبراير 2026</strong></div>
+      <div class="platform-badge">📸 Instagram · 15 منشور</div>
+    </div>
+  </header>
+
+  <!-- KPIs -->
+  <div class="kpi-grid">
+    <div class="kpi-card c1">
+      <span class="kpi-icon">👁️</span>
+      <div class="kpi-label">إجمالي المشاهدات</div>
+      <div class="kpi-value">6,932</div>
+      <div class="kpi-sub">عبر 15 منشور</div>
+    </div>
+    <div class="kpi-card c2">
+      <span class="kpi-icon">📡</span>
+      <div class="kpi-label">إجمالي الوصول</div>
+      <div class="kpi-value">10,069</div>
+      <div class="kpi-sub">unique accounts reached</div>
+    </div>
+    <div class="kpi-card c3">
+      <span class="kpi-icon">❤️</span>
+      <div class="kpi-label">إجمالي الإعجابات</div>
+      <div class="kpi-value">113</div>
+      <div class="kpi-sub">likes على كل المنشورات</div>
+    </div>
+    <div class="kpi-card c4">
+      <span class="kpi-icon">🔖</span>
+      <div class="kpi-label">إجمالي الحفظ</div>
+      <div class="kpi-value">9</div>
+      <div class="kpi-sub">saves — مؤشر جودة المحتوى</div>
+    </div>
+    <div class="kpi-card c5">
+      <span class="kpi-icon">↗️</span>
+      <div class="kpi-label">المشاركات</div>
+      <div class="kpi-value">11</div>
+      <div class="kpi-sub">shares عبر المنشورات</div>
+    </div>
+    <div class="kpi-card c6">
+      <span class="kpi-icon">👤</span>
+      <div class="kpi-label">المتابعات الجديدة</div>
+      <div class="kpi-value">5</div>
+      <div class="kpi-sub">من المنشورات مباشرة</div>
+    </div>
+  </div>
+
+  <!-- POSTS -->
+  <div class="section-title">تفصيل المنشورات — مرتبة حسب الوصول</div>
+  <div class="posts-grid">
+
+    <div class="post-row top-post">
+      <div>
+        <div class="post-badge">⭐ الأفضل وصولاً</div>
+        <div class="post-title">🛍️ خصم 40% هدايا ريال مدريد</div>
+        <div class="post-meta">
+          <span class="post-type-badge reel">🎬 Reel · 21s</span>
+          <span>📅 15 فبراير</span>
+        </div>
+      </div>
+      <div class="post-stats">
+        <div class="stat-item s-views"><span class="stat-num">1,965</span><span class="stat-lbl">مشاهدة</span></div>
+        <div class="stat-item s-reach"><span class="stat-num">3,159</span><span class="stat-lbl">وصول</span></div>
+        <div class="stat-item s-likes"><span class="stat-num">9</span><span class="stat-lbl">إعجاب</span></div>
+        <div class="stat-item s-saves"><span class="stat-num">2</span><span class="stat-lbl">حفظ</span></div>
+      </div>
+    </div>
+
+    <div class="post-row top-post">
+      <div>
+        <div class="post-badge">⭐ الأعلى مشاهدات</div>
+        <div class="post-title">🌙 Ramadan Sale 60% — عروض رمضان مستمرة</div>
+        <div class="post-meta">
+          <span class="post-type-badge reel">🎬 Reel · 39s</span>
+          <span>📅 20 فبراير</span>
+        </div>
+      </div>
+      <div class="post-stats">
+        <div class="stat-item s-views"><span class="stat-num">674</span><span class="stat-lbl">مشاهدة</span></div>
+        <div class="stat-item s-reach"><span class="stat-num">2,444</span><span class="stat-lbl">وصول</span></div>
+        <div class="stat-item s-likes"><span class="stat-num">10</span><span class="stat-lbl">إعجاب</span></div>
+        <div class="stat-item s-saves"><span class="stat-num">2</span><span class="stat-lbl">حفظ</span></div>
+      </div>
+    </div>
+
+    <div class="post-row">
+      <div>
+        <div class="post-title">🌙 Ramadan Sale 60% — Reel 29s</div>
+        <div class="post-meta">
+          <span class="post-type-badge reel">🎬 Reel · 29s</span>
+          <span>📅 18 فبراير</span>
+        </div>
+      </div>
+      <div class="post-stats">
+        <div class="stat-item s-views"><span class="stat-num">899</span><span class="stat-lbl">مشاهدة</span></div>
+        <div class="stat-item s-reach"><span class="stat-num">1,666</span><span class="stat-lbl">وصول</span></div>
+        <div class="stat-item s-likes"><span class="stat-num">11</span><span class="stat-lbl">إعجاب</span></div>
+        <div class="stat-item s-saves"><span class="stat-num">1</span><span class="stat-lbl">حفظ</span></div>
+      </div>
+    </div>
+
+    <div class="post-row">
+      <div>
+        <div class="post-title">🧸 خصم 40% ألعاب أطفال</div>
+        <div class="post-meta">
+          <span class="post-type-badge reel">🎬 Reel · 42s</span>
+          <span>📅 17 فبراير</span>
+        </div>
+      </div>
+      <div class="post-stats">
+        <div class="stat-item s-views"><span class="stat-num">638</span><span class="stat-lbl">مشاهدة</span></div>
+        <div class="stat-item s-reach"><span class="stat-num">756</span><span class="stat-lbl">وصول</span></div>
+        <div class="stat-item s-likes"><span class="stat-num">9</span><span class="stat-lbl">إعجاب</span></div>
+        <div class="stat-item s-saves"><span class="stat-num">1</span><span class="stat-lbl">حفظ</span></div>
+      </div>
+    </div>
+
+    <div class="post-row">
+      <div>
+        <div class="post-title">📦 الجودة بالأسعار المناسبة — Reel 58s</div>
+        <div class="post-meta">
+          <span class="post-type-badge reel">🎬 Reel · 58s</span>
+          <span>📅 14 فبراير</span>
+        </div>
+      </div>
+      <div class="post-stats">
+        <div class="stat-item s-views"><span class="stat-num">525</span><span class="stat-lbl">مشاهدة</span></div>
+        <div class="stat-item s-reach"><span class="stat-num">281</span><span class="stat-lbl">وصول</span></div>
+        <div class="stat-item s-likes"><span class="stat-num">11</span><span class="stat-lbl">إعجاب</span></div>
+        <div class="stat-item s-saves"><span class="stat-num">0</span><span class="stat-lbl">حفظ</span></div>
+      </div>
+    </div>
+
+    <div class="post-row">
+      <div>
+        <div class="post-title">🎬 Amazon Returns 60% OFF</div>
+        <div class="post-meta">
+          <span class="post-type-badge reel">🎬 Reel · 44s</span>
+          <span>📅 22 فبراير</span>
+        </div>
+      </div>
+      <div class="post-stats">
+        <div class="stat-item s-views"><span class="stat-num">376</span><span class="stat-lbl">مشاهدة</span></div>
+        <div class="stat-item s-reach"><span class="stat-num">530</span><span class="stat-lbl">وصول</span></div>
+        <div class="stat-item s-likes"><span class="stat-num">9</span><span class="stat-lbl">إعجاب</span></div>
+        <div class="stat-item s-saves"><span class="stat-num">1</span><span class="stat-lbl">حفظ</span></div>
+      </div>
+    </div>
+
+    <div class="post-row">
+      <div>
+        <div class="post-title">🌙 عروض رمضان — توصيل UAE 60%</div>
+        <div class="post-meta">
+          <span class="post-type-badge reel">🎬 Reel · 57s</span>
+          <span>📅 25 فبراير</span>
+        </div>
+      </div>
+      <div class="post-stats">
+        <div class="stat-item s-views"><span class="stat-num">349</span><span class="stat-lbl">مشاهدة</span></div>
+        <div class="stat-item s-reach"><span class="stat-num">228</span><span class="stat-lbl">وصول</span></div>
+        <div class="stat-item s-likes"><span class="stat-num">10</span><span class="stat-lbl">إعجاب</span></div>
+        <div class="stat-item s-saves"><span class="stat-num">1</span><span class="stat-lbl">حفظ</span></div>
+      </div>
+    </div>
+
+    <div class="post-row">
+      <div>
+        <div class="post-title">👗 Outlets UAE — Reel أزياء</div>
+        <div class="post-meta">
+          <span class="post-type-badge reel">🎬 Reel · 18s</span>
+          <span>📅 9 فبراير</span>
+        </div>
+      </div>
+      <div class="post-stats">
+        <div class="stat-item s-views"><span class="stat-num">425</span><span class="stat-lbl">مشاهدة</span></div>
+        <div class="stat-item s-reach"><span class="stat-num">301</span><span class="stat-lbl">وصول</span></div>
+        <div class="stat-item s-likes"><span class="stat-num">5</span><span class="stat-lbl">إعجاب</span></div>
+        <div class="stat-item s-saves"><span class="stat-num">1</span><span class="stat-lbl">حفظ</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BAR CHART -->
+  <div class="section-title">الوصول حسب المنشور (Top 6)</div>
+  <div class="bar-chart">
+    <div class="bar-row">
+      <div class="bar-name">🎁 ريال مدريد 40%</div>
+      <div class="bar-track"><div class="bar-fill" style="width:100%; background: linear-gradient(90deg, #a07a10, #f0cc55);"></div></div>
+      <div class="bar-val">3,159</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-name">🌙 رمضان 50% (20 فبراير)</div>
+      <div class="bar-track"><div class="bar-fill" style="width:77%; background: linear-gradient(90deg, #d4aa28, #f59e0b);"></div></div>
+      <div class="bar-val">2,444</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-name">🌙 رمضان 60% (18 فبراير)</div>
+      <div class="bar-track"><div class="bar-fill" style="width:53%; background: linear-gradient(90deg, #f59e0b, #fb923c);"></div></div>
+      <div class="bar-val">1,666</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-name">🧸 ألعاب أطفال 40%</div>
+      <div class="bar-track"><div class="bar-fill" style="width:24%; background: linear-gradient(90deg, #fb7185, #f59e0b);"></div></div>
+      <div class="bar-val">756</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-name">🎬 Amazon Returns 60%</div>
+      <div class="bar-track"><div class="bar-fill" style="width:17%; background: linear-gradient(90deg, #c084fc, #fb7185);"></div></div>
+      <div class="bar-val">530</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-name">👗 Outlets UAE Reel</div>
+      <div class="bar-track"><div class="bar-fill" style="width:9.5%; background: rgba(212,170,40,0.5);"></div></div>
+      <div class="bar-val">301</div>
+    </div>
+  </div>
+
+  <!-- 2-COL: TYPE + BEST -->
+  <div class="section-title">تفاصيل إضافية</div>
+  <div class="two-col">
+    <div class="inner-card">
+      <div class="inner-title">نوع المحتوى</div>
+      <div class="type-list">
+        <div class="type-item">
+          <div class="type-dot-wrap">
+            <div class="type-dot" style="background:#fb7185;"></div>
+            <div>
+              <div class="type-name">Reels فيديو</div>
+              <div class="type-count">8 منشورات</div>
+            </div>
+          </div>
+          <div class="type-pct" style="color:#fb7185;">53%</div>
+        </div>
+        <div class="type-item">
+          <div class="type-dot-wrap">
+            <div class="type-dot" style="background:#d4aa28;"></div>
+            <div>
+              <div class="type-name">صور</div>
+              <div class="type-count">7 منشورات</div>
+            </div>
+          </div>
+          <div class="type-pct" style="color:#d4aa28;">47%</div>
+        </div>
+      </div>
+      <div style="margin-top:20px;">
+        <div class="inner-title">مقاييس التفاعل</div>
+        <div class="best-stat"><span class="best-stat-label">متوسط إعجاب / منشور</span><span class="best-stat-val">7.5</span></div>
+        <div class="best-stat"><span class="best-stat-label">متوسط وصول / منشور</span><span class="best-stat-val">671</span></div>
+        <div class="best-stat"><span class="best-stat-label">Reels vs صور (وصول)</span><span class="best-stat-val" style="color:#fb7185;">+340%</span></div>
+        <div class="best-stat"><span class="best-stat-label">إجمالي المتابعات الجديدة</span><span class="best-stat-val">5</span></div>
+      </div>
+    </div>
+
+    <div class="inner-card">
+      <div class="inner-title">أفضل منشور (ريال مدريد 40%)</div>
+      <div class="best-stat"><span class="best-stat-label">المشاهدات</span><span class="best-stat-val">1,965</span></div>
+      <div class="best-stat"><span class="best-stat-label">الوصول</span><span class="best-stat-val">3,159</span></div>
+      <div class="best-stat"><span class="best-stat-label">الإعجابات</span><span class="best-stat-val">9</span></div>
+      <div class="best-stat"><span class="best-stat-label">المشاركات</span><span class="best-stat-val">1</span></div>
+      <div class="best-stat"><span class="best-stat-label">الحفظ</span><span class="best-stat-val" style="color:#34d399;">2</span></div>
+      <div class="best-stat"><span class="best-stat-label">التعليقات</span><span class="best-stat-val">2</span></div>
+      <div style="margin-top: 16px;">
+        <div class="inner-title">ملاحظة مهمة</div>
+        <div style="font-size:12px; color: var(--muted2); line-height: 1.7; background: rgba(212,170,40,0.05); border: 1px solid var(--border); border-radius: 10px; padding: 12px;">
+          الـ Reach (3,159) أعلى من المشاهدات (1,965) — يعني ناس كتير شافوا المنشور في الـ feed لكن ما وقفوش لمشاهدته كاملاً. المحتوى محتاج hook أقوى في أول 2 ثانية.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FB VS IG COMPARE -->
+  <div class="section-title">مقارنة Instagram vs Facebook</div>
+  <div class="compare-grid">
+    <div class="compare-card">
+      <div class="compare-platform" style="color: #fb7185;">
+        <span>📸</span> Instagram
+      </div>
+      <div class="compare-stats">
+        <div class="cmp-row"><span class="cmp-label">إجمالي الوصول</span><span class="cmp-val" style="color:#fb7185;">10,069</span></div>
+        <div class="cmp-row"><span class="cmp-label">إجمالي المشاهدات</span><span class="cmp-val" style="color:#fb7185;">6,932</span></div>
+        <div class="cmp-row"><span class="cmp-label">الإعجابات / Saves</span><span class="cmp-val" style="color:#fb7185;">113 / 9</span></div>
+        <div class="cmp-row"><span class="cmp-label">عدد المنشورات</span><span class="cmp-val" style="color:#fb7185;">15</span></div>
+        <div class="cmp-row"><span class="cmp-label">متوسط وصول / منشور</span><span class="cmp-val" style="color:#fb7185;">671</span></div>
+      </div>
+    </div>
+
+    <div class="compare-card">
+      <div class="compare-platform" style="color: #60a5fa;">
+        <span>📘</span> Facebook
+      </div>
+      <div class="compare-stats">
+        <div class="cmp-row"><span class="cmp-label">إجمالي الوصول</span><span class="cmp-val" style="color:#60a5fa;">2,895</span></div>
+        <div class="cmp-row"><span class="cmp-label">إجمالي المشاهدات</span><span class="cmp-val" style="color:#60a5fa;">3,351</span></div>
+        <div class="cmp-row"><span class="cmp-label">التفاعلات / مشاركات</span><span class="cmp-val" style="color:#60a5fa;">68 / 9</span></div>
+        <div class="cmp-row"><span class="cmp-label">عدد المنشورات</span><span class="cmp-val" style="color:#60a5fa;">16</span></div>
+        <div class="cmp-row"><span class="cmp-label">متوسط وصول / منشور</span><span class="cmp-val" style="color:#60a5fa;">181</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VERDICT -->
+  <div class="verdict-section">
+    <div class="verdict-header">📊 تقييم الشهر — Instagram</div>
+    <div class="score-badge">
+      <div class="score-dot"></div>
+      الأداء العام: جيد — Instagram أقوى بكثير من Facebook
+    </div>
+    <div class="verdict-title">
+      Instagram حقق <span class="hl">3.5x</span> وصول Facebook —
+      الـ Reels هي <span class="hl2">المحرك الحقيقي</span> للنمو
+    </div>
+    <div class="divider"></div>
+    <div class="verdict-points">
+      <div class="vp">
+        <span class="vp-icon">🏆</span>
+        <div class="vp-text"><strong>Instagram أفضل بكثير:</strong> 10,069 وصول على IG مقابل 2,895 على Facebook. الجمهور المستهدف (موضة + إمارات) أكثر نشاطاً على Instagram.</div>
+      </div>
+      <div class="vp">
+        <span class="vp-icon">✅</span>
+        <div class="vp-text"><strong>ريال مدريد = Golden Content:</strong> منشور الهدايا وصل 3,159 شخص عضوياً. المنتجات المرتبطة بالهوية الرياضية بتشتغل ممتاز.</div>
+      </div>
+      <div class="vp">
+        <span class="vp-icon">✅</span>
+        <div class="vp-text"><strong>الـ Reels تتفوق 340% على الصور:</strong> متوسط وصول Reel ≈ 1,100+ مقابل ≈ 90 للصور. الاستثمار في الفيديو واضح جداً.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
